@@ -123,7 +123,7 @@ export default function Settings() {
 
               {/* Invoices Table */}
               <div className="md:col-span-2 bg-white p-8 rounded-xl shadow-sm overflow-hidden border border-slate-100">
-                <h5 className="label-text text-xs font-bold uppercase text-secondary mb-6">Archive of Invoices</h5>
+                <h5 className="font-headline text-lg mb-6 text-on-surface">Archive of Invoices</h5>
                 <div className="divide-y divide-outline-variant/20 border-b border-outline-variant/20 mb-6">
                   {[ 
                     { date: 'Sep 12, 2023', inv: 'INV-09822', amt: '$1,250.00' },

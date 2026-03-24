@@ -27,7 +27,7 @@ export default function ApiDocs() {
               <div className="flex items-start gap-4">
                 <span className="material-symbols-outlined text-primary fill-icon">lock</span>
                 <div>
-                  <h4 className="font-bold text-on-surface label-text mb-1">Authorization Header</h4>
+                  <h4 className="font-headline text-lg mb-1">Authorization Header</h4>
                   <code className="text-sm bg-surface-container-highest px-2 py-1 rounded text-primary font-mono">Authorization: Bearer YOUR_API_KEY</code>
                 </div>
               </div>

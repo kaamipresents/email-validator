@@ -59,7 +59,7 @@ export default {
       fontFamily: {
         "headline": ["Noto Serif", "serif"],
         "body": ["Inter", "sans-serif"],
-        "label": ["Public Sans", "sans-serif"]
+        "label": ["Inter", "sans-serif"]
       },
       borderRadius: {
         "DEFAULT": "0.125rem",
