@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The API Manuscript | Alexandria Validator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container": "#efedee",
+              "primary-fixed-dim": "#b1c5ff",
+              "primary-container": "#3366cc",
+              "on-tertiary": "#ffffff",
+              "background": "#faf9fa",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#524600",
+              "on-surface": "#1b1c1d",
+              "on-secondary-fixed-variant": "#42474b",
+              "outline": "#737784",
+              "on-surface-variant": "#434653",
+              "outline-variant": "#c3c6d5",
+              "tertiary-fixed-dim": "#dcc661",
+              "surface-tint": "#2259bf",
+              "on-primary-fixed": "#001946",
+              "inverse-primary": "#b1c5ff",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#e3e2e3",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "inverse-on-surface": "#f2f0f1",
+              "surface-dim": "#dbdadb",
+              "primary-fixed": "#d9e2ff",
+              "on-secondary": "#ffffff",
+              "on-background": "#1b1c1d",
+              "tertiary": "#6d5e00",
+              "secondary": "#5a5f63",
+              "surface-bright": "#faf9fa",
+              "on-secondary-fixed": "#171c20",
+              "surface-container-low": "#f5f3f4",
+              "secondary-container": "#dfe3e8",
+              "tertiary-container": "#bfab49",
+              "secondary-fixed-dim": "#c2c7cc",
+              "on-primary-fixed-variant": "#00419d",
+              "secondary-fixed": "#dfe3e8",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#606569",
+              "inverse-surface": "#303031",
+              "primary": "#094cb2",
+              "on-tertiary-container": "#4a3f00",
+              "tertiary-fixed": "#f9e37a",
+              "error": "#ba1a1a",
+              "surface": "#faf9fa",
+              "surface-variant": "#e3e2e3",
+              "surface-container-high": "#e9e8e9",
+              "on-primary-container": "#e7ebff",
+              "on-tertiary-fixed": "#211b00"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif", "serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Public Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Noto Serif', serif; }
+        .label-text { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar Implementation -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold font-serif text-[#094cb2] dark:text-[#3366cc]">Alexandria Validator</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-600 dark:text-slate-400 font-sans hover:text-[#094cb2] transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 font-sans hover:text-[#094cb2] transition-colors duration-200" href="#">History</a>
+<a class="text-[#094cb2] dark:text-[#3366cc] border-b-2 border-[#094cb2] pb-1 font-serif text-lg leading-relaxed" href="#">API Docs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-600 active:scale-95 duration-150">settings</button>
+<button class="material-symbols-outlined text-slate-600 active:scale-95 duration-150">help_outline</button>
+<img alt="User profile" class="w-8 h-8 rounded-full border border-outline-variant/30" data-alt="Professional portrait of a male researcher in a clean studio setting with soft lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7SkDjFRPckSjjkCOh9GMVLZj9cVN_-ixmyTTApzoBp5j3ioc41RzUdnsUiwJEZO5xD9jYmtObT3uJhn55LBDD9ufMjykXM5KBVov-wrm8GIJwk8umcaGDcsCS5Sq8lJlGiwZGP1LYYsSxwbarne2hm054ub-OOGpPizC90DggSKgpb8gHZ9SR8wIooDIE0S2qzy02f6OsQ35BhLPlpfp4yyAtUcHpbydPOjP3wWleHn1jm9xdwuKDDsAQPZ2WdxbvjboHEboS"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-20 px-6 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<div class="mb-16 border-b border-outline-variant/15 pb-12">
+<span class="label-text text-tertiary font-bold tracking-widest uppercase text-xs mb-4 block">Developer Reference</span>
+<h1 class="text-5xl md:text-6xl font-headline text-on-surface leading-tight mb-6">The API Manuscript</h1>
+<p class="text-xl text-on-surface-variant font-body max-w-3xl leading-relaxed">
+                Welcome to the Alexandria Intelligence interface. Our validator API provides high-fidelity email verification through archival deep-scanning and cryptographic validation. This manuscript outlines the protocols for integrating our intelligence into your ecosystem.
+            </p>
+</div>
+<!-- API Content Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Column: Documentation -->
+<div class="lg:col-span-7 space-y-16">
+<!-- Authentication Section -->
+<section id="authentication">
+<h2 class="text-3xl font-headline mb-6 text-on-surface">Authentication</h2>
+<p class="text-on-surface-variant leading-relaxed mb-6">
+                        Access to Alexandria is secured via Bearer tokens. All requests must be made over HTTPS to ensure the integrity of the validator's findings.
+                    </p>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/15">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<div>
+<h4 class="font-bold text-on-surface label-text mb-1">Authorization Header</h4>
+<code class="text-sm bg-surface-container-highest px-2 py-1 rounded text-primary font-mono">Authorization: Bearer YOUR_API_KEY</code>
+</div>
+</div>
+</div>
+</section>
+<!-- Endpoint Detail: Validate -->
+<section id="validate-endpoint">
+<div class="flex items-center gap-3 mb-4">
+<span class="bg-primary text-white text-xs font-bold px-2 py-1 rounded label-text">GET</span>
+<code class="text-on-surface font-mono font-semibold">/v1/validate</code>
+</div>
+<h2 class="text-3xl font-headline mb-6 text-on-surface">Validate Email</h2>
+<p class="text-on-surface-variant leading-relaxed mb-8">
+                        The core validator engine performs a multi-pass check including syntax analysis, DNS records (MX, SPF, DKIM), and SMTP handshakes to confirm mailbox existence without sending a message.
+                    </p>
+<h3 class="text-lg font-headline mb-4 border-b border-outline-variant/15 pb-2">Query Parameters</h3>
+<div class="space-y-6">
+<div class="flex flex-col md:flex-row md:items-start gap-2 md:gap-12">
+<div class="w-32">
+<code class="text-primary font-mono text-sm font-bold">email</code>
+<div class="text-[10px] label-text text-tertiary font-bold uppercase">Required</div>
+</div>
+<div class="flex-1 text-on-surface-variant text-sm leading-relaxed">
+                                The full email address you wish to validate. Must follow standard RFC 5322 formatting.
+                            </div>
+</div>
+<div class="flex flex-col md:flex-row md:items-start gap-2 md:gap-12">
+<div class="w-32">
+<code class="text-primary font-mono text-sm font-bold">fast_mode</code>
+<div class="text-[10px] label-text text-secondary font-bold uppercase">Optional</div>
+</div>
+<div class="flex-1 text-on-surface-variant text-sm leading-relaxed">
+                                Boolean. If <code class="font-mono bg-surface-container px-1">true</code>, skips SMTP deep-check for millisecond responses. Defaults to <code class="font-mono bg-surface-container px-1">false</code>.
+                            </div>
+</div>
+</div>
+<h3 class="text-lg font-headline mt-12 mb-4 border-b border-outline-variant/15 pb-2">Intelligence Signals</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-lowest rounded border border-outline-variant/10 shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-sm text-tertiary" data-icon="verified">verified</span>
+<span class="label-text text-xs font-bold uppercase tracking-wider">Deliverability</span>
+</div>
+<p class="text-xs text-on-surface-variant">Confirmed receipt capability at the provider level.</p>
+</div>
+<div class="p-4 bg-surface-container-lowest rounded border border-outline-variant/10 shadow-sm">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-sm text-tertiary" data-icon="history_edu">history_edu</span>
+<span class="label-text text-xs font-bold uppercase tracking-wider">Archival Age</span>
+</div>
+<p class="text-xs text-on-surface-variant">Estimated domain maturity and historical reputation.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Code Blocks -->
+<div class="lg:col-span-5">
+<div class="sticky top-28 space-y-6">
+<!-- cURL Block -->
+<div class="bg-slate-950 rounded-xl overflow-hidden shadow-2xl">
+<div class="bg-slate-900 px-4 py-2 flex justify-between items-center border-b border-slate-800">
+<span class="text-xs font-mono text-slate-400">cURL Request</span>
+<button class="text-slate-500 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
+</button>
+</div>
+<div class="p-6 font-mono text-sm leading-relaxed overflow-x-auto">
+<pre class="text-slate-300"><code><span class="text-blue-400">curl</span> -X GET <span class="text-emerald-400">"https://api.alexandria.io/v1/validate"</span> \
+  -H <span class="text-emerald-400">"Authorization: Bearer YOUR_API_KEY"</span> \
+  -d <span class="text-emerald-400">"email=archivist@alexandria.io"</span></code></pre>
+</div>
+</div>
+<!-- JSON Response Block -->
+<div class="bg-slate-950 rounded-xl overflow-hidden shadow-2xl">
+<div class="bg-slate-900 px-4 py-2 flex justify-between items-center border-b border-slate-800">
+<span class="text-xs font-mono text-slate-400">JSON Response</span>
+<span class="text-[10px] text-emerald-400 font-bold px-2 py-0.5 rounded border border-emerald-400/30">200 OK</span>
+</div>
+<div class="p-6 font-mono text-sm leading-relaxed overflow-x-auto max-h-[500px]">
+<pre class="text-slate-300"><code>{
+  <span class="text-blue-400">"status"</span>: <span class="text-emerald-400">"valid"</span>,
+  <span class="text-blue-400">"data"</span>: {
+    <span class="text-blue-400">"email"</span>: <span class="text-emerald-400">"archivist@alexandria.io"</span>,
+    <span class="text-blue-400">"score"</span>: <span class="text-amber-400">0.98</span>,
+    <span class="text-blue-400">"flags"</span>: {
+      <span class="text-blue-400">"is_disposable"</span>: <span class="text-orange-400">false</span>,
+      <span class="text-blue-400">"is_role_based"</span>: <span class="text-orange-400">true</span>,
+      <span class="text-blue-400">"mx_found"</span>: <span class="text-orange-400">true</span>,
+      <span class="text-blue-400">"smtp_check"</span>: <span class="text-orange-400">true</span>
+    },
+    <span class="text-blue-400">"metadata"</span>: {
+      <span class="text-blue-400">"provider"</span>: <span class="text-emerald-400">"Google Workspace"</span>,
+      <span class="text-blue-400">"region"</span>: <span class="text-emerald-400">"us-east-1"</span>,
+      <span class="text-blue-400">"latency_ms"</span>: <span class="text-amber-400">142</span>
+    }
+  },
+  <span class="text-blue-400">"curated_at"</span>: <span class="text-emerald-400">"2023-10-24T14:30:00Z"</span>
+}</code></pre>
+</div>
+</div>
+<!-- Sidebar CTA -->
+<div class="bg-gradient-to-br from-primary to-primary-container p-6 rounded-xl text-white">
+<h4 class="font-headline text-lg mb-2">Need a custom manuscript?</h4>
+<p class="text-sm text-on-primary-container mb-4 leading-relaxed">Enterprise curators get access to dedicated validation endpoints and higher throughput.</p>
+<button class="w-full py-2 bg-white text-primary font-bold label-text rounded-lg hover:bg-surface-container-low transition-colors">Contact Archivist</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer / Editorial Note -->
+<footer class="mt-32 pt-12 border-t border-outline-variant/20 grid grid-cols-1 md:grid-cols-3 gap-8 text-on-surface-variant text-sm">
+<div>
+<p class="font-serif italic mb-4">"Knowledge is a treasure, but practice is the key to it."</p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined" data-icon="book">book</span>
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</div>
+</div>
+<div class="space-y-2">
+<p class="font-bold text-on-surface label-text uppercase text-xs tracking-widest">Resources</p>
+<ul class="space-y-1">
+<li><a class="hover:text-primary transition-colors" href="#">SDK Libraries</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Rate Limits</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Error Codes</a></li>
+</ul>
+</div>
+<div class="space-y-2">
+<p class="font-bold text-on-surface label-text uppercase text-xs tracking-widest">Legal Artifacts</p>
+<ul class="space-y-1">
+<li><a class="hover:text-primary transition-colors" href="#">Data Privacy Charter</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">API Terms of Service</a></li>
+</ul>
+</div>
+</footer>
+</main>
+</body></html>

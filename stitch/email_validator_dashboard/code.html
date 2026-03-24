@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alexandria Validator | Email Intelligence</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed-variant": "#524600",
+              "surface-dim": "#dbdadb",
+              "surface": "#faf9fa",
+              "secondary": "#5a5f63",
+              "inverse-surface": "#303031",
+              "surface-container": "#efedee",
+              "primary-fixed-dim": "#b1c5ff",
+              "on-surface": "#1b1c1d",
+              "tertiary-fixed-dim": "#dcc661",
+              "secondary-fixed-dim": "#c2c7cc",
+              "on-tertiary-container": "#4a3f00",
+              "tertiary-fixed": "#f9e37a",
+              "on-tertiary-fixed": "#211b00",
+              "on-primary-fixed-variant": "#00419d",
+              "outline": "#737784",
+              "error": "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "primary-container": "#3366cc",
+              "outline-variant": "#c3c6d5",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed": "#001946",
+              "on-secondary-fixed": "#171c20",
+              "primary-fixed": "#d9e2ff",
+              "surface-container-low": "#f5f3f4",
+              "error-container": "#ffdad6",
+              "surface-bright": "#faf9fa",
+              "secondary-container": "#dfe3e8",
+              "inverse-on-surface": "#f2f0f1",
+              "background": "#faf9fa",
+              "on-secondary-fixed-variant": "#42474b",
+              "tertiary": "#6d5e00",
+              "tertiary-container": "#bfab49",
+              "on-error-container": "#93000a",
+              "on-secondary-container": "#606569",
+              "inverse-primary": "#b1c5ff",
+              "surface-variant": "#e3e2e3",
+              "surface-tint": "#2259bf",
+              "surface-container-highest": "#e3e2e3",
+              "on-tertiary": "#ffffff",
+              "on-background": "#1b1c1d",
+              "on-surface-variant": "#434653",
+              "primary": "#094cb2",
+              "on-primary-container": "#e7ebff",
+              "secondary-fixed": "#dfe3e8",
+              "surface-container-high": "#e9e8e9",
+              "on-error": "#ffffff",
+              "on-primary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Inter"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for archival feel */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c3c6d5; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold font-serif text-[#094cb2]">Alexandria Validator</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#094cb2] border-b-2 border-[#094cb2] pb-1 font-serif text-lg leading-relaxed" href="#">Dashboard</a>
+<a class="text-slate-600 font-sans hover:text-[#094cb2] transition-colors duration-200" href="#">History</a>
+<a class="text-slate-600 font-sans hover:text-[#094cb2] transition-colors duration-200" href="#">API Docs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-600 hover:text-[#094cb2] transition-colors duration-200 active:scale-95">settings</button>
+<button class="material-symbols-outlined text-slate-600 hover:text-[#094cb2] transition-colors duration-200 active:scale-95">help_outline</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container ml-2">
+<img alt="User profile" data-alt="minimalist professional user avatar with clean features and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGYoA4E5JjmNAsgkbZgfT28Vrm5dgkvAIVOt9XJm6mbagDQeggAFrug3PEZuHJntTI3k-Tvy6i_BXhsSh_qhkVi3z8f5Hm5Tmxi-Q2bRk4g9-HEWVJ4vC5t1KXg6YeSlnO_wwn70vWpmEA13Lc1HVcbCLCPzb9PiZS86DSp4oFbTSmNLzygABCLktITPPabYvgy4PLWrJ17dKvHcq685YP3how4-MjHtb2MCn88rmoyAPaa5TebexOr2UGbvkkkgqM-njVaiLd"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Shared Component) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 fixed left-0 top-0 bg-slate-50 py-8 z-40">
+<div class="px-6 mb-10">
+<h2 class="font-serif text-2xl text-[#094cb2]">Alexandria</h2>
+<p class="font-sans text-xs font-medium text-slate-500 uppercase tracking-widest mt-1">Email Intelligence</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-[#094cb2] font-bold border-r-4 border-[#094cb2] bg-slate-100/50 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-sans text-sm font-medium">Verify</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-100 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-sans text-sm font-medium">Bulk Check</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-100 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">block</span>
+<span class="font-sans text-sm font-medium">Blocklist</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-500 hover:bg-slate-100 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-sans text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="p-4 rounded-xl bg-gradient-to-br from-primary to-primary-container text-white shadow-lg">
+<p class="text-xs font-label opacity-90 mb-2">Current Plan: Free</p>
+<button class="w-full py-2 bg-white text-primary font-bold text-xs rounded-lg hover:bg-opacity-90 transition-all active:scale-95">Upgrade to Pro</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-24 lg:pl-64 min-h-screen">
+<div class="max-w-5xl mx-auto px-6 py-12">
+<!-- Hero / Search Section -->
+<div class="text-center mb-16">
+<h1 class="font-headline text-5xl text-on-surface mb-4 leading-tight">Validate with Authority.</h1>
+<p class="font-body text-secondary text-lg max-w-2xl mx-auto">Deep-inspect email deliverability, syntax, and risk factors using our curated verification engine.</p>
+<div class="mt-10 relative max-w-2xl mx-auto">
+<form class="group relative flex items-center p-2 bg-surface-container-lowest rounded-full shadow-sm hover:shadow-md transition-shadow duration-300 ring-1 ring-outline-variant/15 focus-within:ring-primary/40" onsubmit="return false;">
+<span class="material-symbols-outlined ml-4 text-outline">alternate_email</span>
+<input class="w-full bg-transparent border-none focus:ring-0 px-4 py-3 text-lg font-body placeholder:text-outline/60" id="emailInput" placeholder="Enter email address for validation..." required="" type="email"/>
+<button class="bg-gradient-to-r from-primary to-primary-container text-white px-8 py-3 rounded-full font-bold hover:opacity-90 active:scale-95 transition-all duration-150" id="validateBtn">
+                            Validate
+                        </button>
+</form>
+<p class="hidden absolute left-6 -bottom-8 text-error text-sm font-label flex items-center gap-1" id="errorMessage">
+<span class="material-symbols-outlined text-[16px]">error</span> Invalid email format
+                    </p>
+</div>
+</div>
+<!-- Loading State (Skeleton Grid) -->
+<div class="hidden space-y-8" id="loadingState">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
+<div class="h-32 bg-surface-container-high rounded-xl"></div>
+<div class="h-32 bg-surface-container-high rounded-xl"></div>
+<div class="h-32 bg-surface-container-high rounded-xl"></div>
+<div class="h-48 col-span-full bg-surface-container-high rounded-xl"></div>
+</div>
+</div>
+<!-- Results Dashboard -->
+<div class="hidden space-y-8" id="resultsDashboard">
+<!-- Main Status Card -->
+<div class="p-8 rounded-2xl bg-white border-b-4 border-emerald-500 shadow-sm flex flex-col md:flex-row justify-between items-center gap-6" id="statusHero">
+<div class="flex items-center gap-6">
+<div class="w-20 h-20 rounded-full flex items-center justify-center bg-emerald-50 text-emerald-600" id="statusIconBg">
+<span class="material-symbols-outlined text-4xl" id="statusIcon" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-secondary mb-1">Result for</p>
+<h2 class="font-headline text-3xl text-on-surface" id="displayEmail">user@example.com</h2>
+<div class="inline-flex items-center px-3 py-1 mt-2 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700" id="statusBadge">
+                                Valid
+                            </div>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container text-on-surface-variant rounded-lg text-sm font-bold hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-lg">download</span> Export PDF
+                        </button>
+</div>
+</div>
+<!-- Bento Grid of Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- Syntax -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">code</span>
+<span class="w-2 h-2 rounded-full bg-emerald-500" id="syntaxDot"></span>
+</div>
+<div class="mt-4">
+<p class="text-xs font-label text-secondary uppercase">Syntax Check</p>
+<p class="font-bold text-on-surface" id="syntaxVal">Valid Format</p>
+</div>
+</div>
+<!-- Domain -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">dns</span>
+<span class="w-2 h-2 rounded-full bg-emerald-500" id="domainDot"></span>
+</div>
+<div class="mt-4">
+<p class="text-xs font-label text-secondary uppercase">Domain Check</p>
+<p class="font-bold text-on-surface" id="domainVal">Active Domain</p>
+</div>
+</div>
+<!-- MX Records -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">mail</span>
+<span class="w-2 h-2 rounded-full bg-emerald-500" id="mxDot"></span>
+</div>
+<div class="mt-4">
+<p class="text-xs font-label text-secondary uppercase">MX Records</p>
+<p class="font-bold text-on-surface" id="mxVal">Found</p>
+</div>
+</div>
+<!-- SMTP -->
+<div class="p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary">sync_alt</span>
+<span class="w-2 h-2 rounded-full bg-emerald-500" id="smtpDot"></span>
+</div>
+<div class="mt-4">
+<p class="text-xs font-label text-secondary uppercase">SMTP Server</p>
+<p class="font-bold text-on-surface" id="smtpVal">Reachable</p>
+</div>
+</div>
+</div>
+<!-- Deep Analysis Detail -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2 space-y-4">
+<h3 class="font-headline text-2xl">Risk Assessment</h3>
+<div class="bg-surface-container-low rounded-2xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 border-b border-outline-variant/20">
+<th class="px-6 py-4 text-xs font-label uppercase tracking-widest text-secondary">Check Category</th>
+<th class="px-6 py-4 text-xs font-label uppercase tracking-widest text-secondary">Details</th>
+<th class="px-6 py-4 text-xs font-label uppercase tracking-widest text-secondary text-right">Risk</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr>
+<td class="px-6 py-4 font-bold text-sm">Disposable Email</td>
+<td class="px-6 py-4 text-sm text-secondary">Checks if the email is from a temporary provider.</td>
+<td class="px-6 py-4 text-right">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-100 text-emerald-700" id="disposableTag">None</span>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 font-bold text-sm">Role-based Check</td>
+<td class="px-6 py-4 text-sm text-secondary">Identifies info@, support@, admin@ accounts.</td>
+<td class="px-6 py-4 text-right">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-100 text-emerald-700" id="roleTag">Personal</span>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 font-bold text-sm">Catch-all Status</td>
+<td class="px-6 py-4 text-sm text-secondary">Verifies if domain accepts all incoming mail.</td>
+<td class="px-6 py-4 text-right">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-100 text-emerald-700" id="catchAllTag">Discrete</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="space-y-4">
+<h3 class="font-headline text-2xl">Visual Archive</h3>
+<div class="rounded-2xl overflow-hidden shadow-sm h-64 relative group">
+<img alt="Validation aesthetics" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="abstract flowing glass-like curves with gradient lighting from deep navy to soft teal, premium technological aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCv-WiqcoAEO16tYKiHJyP60wyb11yzCw7tVYtZlpSQlYylerQ4Pgh3WG_kisoQcWaslKrczP3sqz319Y96dea1OrKmLiIaKFR1gpjRwzAd5fVSwoBSKO7oNiXY-HBAnl7yNIRHmqCSHQ7Ea9XvzZ9bAXUbPTuc0Pgfgl3Z4GmAUxr3hgkFq56_KtydDefMPPF1utstYPWm8wNAVkmJu2eZtafsPdLG6aXPSCirMciuu3A1WLAEBCqnN2053WOg54TQYHvPc-F"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent flex items-end p-6">
+<p class="text-white text-xs font-label leading-relaxed">Verification sequence completed using Alexandria Core v4.2.0 archival algorithms.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-outline-variant/20 px-4 py-3 flex justify-around items-center z-50">
+<button class="flex flex-col items-center gap-1 text-[#094cb2]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-label font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">history</span>
+<span class="text-[10px] font-label">History</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="text-[10px] font-label">Account</span>
+</button>
+</nav>
+<!-- App Logic Script -->
+<script>
+        const emailInput = document.getElementById('emailInput');
+        const validateBtn = document.getElementById('validateBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const loadingState = document.getElementById('loadingState');
+        const resultsDashboard = document.getElementById('resultsDashboard');
+
+        // Validation Results UI Elements
+        const displayEmail = document.getElementById('displayEmail');
+        const statusHero = document.getElementById('statusHero');
+        const statusIconBg = document.getElementById('statusIconBg');
+        const statusIcon = document.getElementById('statusIcon');
+        const statusBadge = document.getElementById('statusBadge');
+        
+        const syntaxVal = document.getElementById('syntaxVal');
+        const domainVal = document.getElementById('domainVal');
+        const mxVal = document.getElementById('mxVal');
+        const smtpVal = document.getElementById('smtpVal');
+        
+        const syntaxDot = document.getElementById('syntaxDot');
+        const domainDot = document.getElementById('domainDot');
+        const mxDot = document.getElementById('mxDot');
+        const smtpDot = document.getElementById('smtpDot');
+
+        const disposableTag = document.getElementById('disposableTag');
+        const roleTag = document.getElementById('roleTag');
+        const catchAllTag = document.getElementById('catchAllTag');
+
+        const validateEmailFormat = (email) => {
+            return String(email)
+                .toLowerCase()
+                .match(
+                    /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+                );
+        };
+
+        const handleValidate = async () => {
+            const email = emailInput.value.trim();
+            
+            // 1. Client-side Syntax Check
+            if (!validateEmailFormat(email)) {
+                errorMessage.classList.remove('hidden');
+                emailInput.classList.add('ring-error');
+                return;
+            }
+
+            // Reset UI
+            errorMessage.classList.add('hidden');
+            emailInput.classList.remove('ring-error');
+            resultsDashboard.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+            validateBtn.disabled = true;
+            validateBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            // 2. Simulated Network Delay (1.5s)
+            await new Promise(resolve => setTimeout(resolve, 1500));
+
+            // 3. Mock Data Logic
+            let mockResult = {
+                email: email,
+                syntax_check: true,
+                domain_exists: true,
+                mx_records: true,
+                smtp_check: true,
+                catch_all: false,
+                disposable: false,
+                role_based: false,
+                status: 'valid'
+            };
+
+            // Custom mocks based on triggers
+            if (email.includes('invalid')) {
+                mockResult.status = 'invalid';
+                mockResult.smtp_check = false;
+                mockResult.domain_exists = false;
+            } else if (email.includes('test') || email.includes('admin') || email.includes('trash')) {
+                mockResult.status = 'risky';
+                mockResult.role_based = email.includes('admin');
+                mockResult.disposable = email.includes('trash');
+                mockResult.catch_all = email.includes('test');
+            }
+
+            updateUI(mockResult);
+
+            loadingState.classList.add('hidden');
+            resultsDashboard.classList.remove('hidden');
+            validateBtn.disabled = false;
+            validateBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        };
+
+        const updateUI = (data) => {
+            displayEmail.textContent = data.email;
+            
+            // UI Color & Text mapping
+            const themes = {
+                valid: {
+                    border: 'border-emerald-500',
+                    bg: 'bg-emerald-50',
+                    icon: 'verified',
+                    iconColor: 'text-emerald-600',
+                    badgeBg: 'bg-emerald-100',
+                    badgeText: 'text-emerald-700',
+                    label: 'Valid'
+                },
+                risky: {
+                    border: 'border-amber-500',
+                    bg: 'bg-amber-50',
+                    icon: 'warning',
+                    iconColor: 'text-amber-600',
+                    badgeBg: 'bg-amber-100',
+                    badgeText: 'text-amber-700',
+                    label: 'Risky'
+                },
+                invalid: {
+                    border: 'border-error',
+                    bg: 'bg-red-50',
+                    icon: 'error',
+                    iconColor: 'text-error',
+                    badgeBg: 'bg-red-100',
+                    badgeText: 'text-error',
+                    label: 'Invalid'
+                }
+            };
+
+            const theme = themes[data.status];
+            
+            statusHero.className = `p-8 rounded-2xl bg-white border-b-4 ${theme.border} shadow-sm flex flex-col md:flex-row justify-between items-center gap-6`;
+            statusIconBg.className = `w-20 h-20 rounded-full flex items-center justify-center ${theme.bg} ${theme.iconColor}`;
+            statusIcon.textContent = theme.icon;
+            statusBadge.className = `inline-flex items-center px-3 py-1 mt-2 rounded-full text-xs font-bold uppercase tracking-wider ${theme.badgeBg} ${theme.badgeText}`;
+            statusBadge.textContent = theme.label;
+
+            // Metrics Update
+            const setMetric = (valEl, dotEl, isValid, passText, failText) => {
+                valEl.textContent = isValid ? passText : failText;
+                dotEl.className = `w-2 h-2 rounded-full ${isValid ? 'bg-emerald-500' : 'bg-error'}`;
+            };
+
+            setMetric(syntaxVal, syntaxDot, data.syntax_check, 'Valid Format', 'Malformed');
+            setMetric(domainVal, domainDot, data.domain_exists, 'Active Domain', 'DNS Resolution Failed');
+            setMetric(mxVal, mxDot, data.mx_records, 'Records Found', 'No MX Found');
+            setMetric(smtpVal, smtpDot, data.smtp_check, 'Server Reachable', 'SMTP Connection Failed');
+
+            // Tags Update
+            const setTag = (el, isActive, activeText, inactiveText) => {
+                el.textContent = isActive ? activeText : inactiveText;
+                el.className = isActive 
+                    ? `px-2 py-0.5 rounded text-[10px] font-bold uppercase ${data.status === 'risky' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-error'}`
+                    : 'px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-100 text-emerald-700';
+            };
+
+            setTag(disposableTag, data.disposable, 'Disposable', 'None');
+            setTag(roleTag, data.role_based, 'System Role', 'Personal');
+            setTag(catchAllTag, data.catch_all, 'Catch-All Active', 'Discrete');
+        };
+
+        validateBtn.addEventListener('click', handleValidate);
+        emailInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleValidate();
+        });
+    </script>
+</body></html>

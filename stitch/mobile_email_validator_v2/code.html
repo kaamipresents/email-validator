@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#e9e8e9",
+              "inverse-on-surface": "#f2f0f1",
+              "on-surface-variant": "#434653",
+              "on-error": "#ffffff",
+              "on-secondary-container": "#606569",
+              "tertiary": "#6d5e00",
+              "surface-container-highest": "#e3e2e3",
+              "secondary-fixed": "#dfe3e8",
+              "outline": "#737784",
+              "on-primary-fixed-variant": "#00419d",
+              "surface-tint": "#2259bf",
+              "primary-container": "#3366cc",
+              "on-secondary-fixed-variant": "#42474b",
+              "on-primary": "#ffffff",
+              "tertiary-fixed-dim": "#dcc661",
+              "surface-container-lowest": "#ffffff",
+              "on-background": "#1b1c1d",
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#f5f3f4",
+              "error-container": "#ffdad6",
+              "surface-dim": "#dbdadb",
+              "on-surface": "#1b1c1d",
+              "on-secondary": "#ffffff",
+              "background": "#faf9fa",
+              "tertiary-fixed": "#f9e37a",
+              "on-tertiary-fixed": "#211b00",
+              "on-primary-fixed": "#001946",
+              "inverse-primary": "#b1c5ff",
+              "on-error-container": "#93000a",
+              "secondary-container": "#dfe3e8",
+              "outline-variant": "#c3c6d5",
+              "secondary-fixed-dim": "#c2c7cc",
+              "tertiary-container": "#bfab49",
+              "surface-bright": "#faf9fa",
+              "surface-variant": "#e3e2e3",
+              "surface": "#faf9fa",
+              "primary": "#094cb2",
+              "on-tertiary-container": "#4a3f00",
+              "inverse-surface": "#303031",
+              "on-secondary-fixed": "#171c20",
+              "on-primary-container": "#e7ebff",
+              "primary-fixed": "#d9e2ff",
+              "on-tertiary-fixed-variant": "#524600",
+              "error": "#ba1a1a",
+              "primary-fixed-dim": "#b1c5ff",
+              "surface-container": "#efedee",
+              "secondary": "#5a5f63"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif", "serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Public Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bg-glass {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9fa;
+        }
+        h1, h2, h3 {
+            font-family: 'Noto Serif', serif;
+        }
+        .label-text {
+            font-family: 'Public Sans', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface bg-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl shadow-sm flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="text-blue-700 hover:bg-slate-200/50 transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-serif italic text-blue-800 text-2xl font-bold tracking-tight">Alexandria</h1>
+</div>
+<button class="text-blue-700 hover:bg-slate-200/50 transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-5 max-w-lg mx-auto w-full">
+<!-- Hero Input Section -->
+<section class="mb-10 text-center">
+<h2 class="text-3xl font-bold text-on-surface mb-2 tracking-tight">Email Intelligence</h2>
+<p class="text-on-surface-variant font-body text-sm mb-8">Advanced verification for scholarly communication.</p>
+<div class="relative group">
+<div class="bg-surface-container-lowest p-1.5 rounded-full flex items-center shadow-sm border border-outline-variant/15 focus-within:ring-2 ring-primary/20 transition-all">
+<input class="flex-grow bg-transparent border-none focus:ring-0 px-5 font-body text-on-surface placeholder:text-outline/50" placeholder="curator@alexandria.edu" type="email"/>
+<button class="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2.5 rounded-full font-label font-bold text-sm tracking-wide shadow-lg shadow-primary/20 active:scale-95 transition-transform">
+                        Validate
+                    </button>
+</div>
+</div>
+</section>
+<!-- Results Section (Mocking Active State) -->
+<div class="space-y-6">
+<!-- Status Card -->
+<div class="bg-surface-container-low rounded-xl p-6 relative overflow-hidden transition-all duration-300">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<div class="flex items-start justify-between mb-6">
+<div>
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-tertiary font-bold mb-1 block">Verification Status</span>
+<h3 class="text-2xl font-bold text-on-surface">Valid Address</h3>
+</div>
+<div class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label text-xs font-bold uppercase tracking-wider">Clean</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between text-sm py-2 border-b border-outline-variant/10">
+<span class="text-on-surface-variant font-body">Deliverability Score</span>
+<span class="font-label font-bold text-primary">98/100</span>
+</div>
+<div class="flex items-center justify-between text-sm py-2">
+<span class="text-on-surface-variant font-body">Format</span>
+<span class="font-label font-bold text-on-surface">RFC 5322 Compliant</span>
+</div>
+</div>
+</div>
+<!-- Granular Breakdown Checklist -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm">
+<h4 class="font-serif text-lg font-bold text-on-surface mb-5">Diagnostic Breakdown</h4>
+<div class="grid grid-cols-1 gap-4">
+<!-- Row 1: Syntax & Domain -->
+<div class="flex items-center gap-4 bg-surface-container-low/40 p-3 rounded-lg">
+<div class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex-grow">
+<p class="text-xs font-label font-bold text-on-surface">Syntax Check</p>
+<p class="text-[11px] text-on-surface-variant">Properly formatted email structure</p>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low/40 p-3 rounded-lg">
+<div class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex-grow">
+<p class="text-xs font-label font-bold text-on-surface">Domain Check</p>
+<p class="text-[11px] text-on-surface-variant">Valid active domain found</p>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low/40 p-3 rounded-lg">
+<div class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex-grow">
+<p class="text-xs font-label font-bold text-on-surface">MX Lookup</p>
+<p class="text-[11px] text-on-surface-variant">Mail Exchange records identified</p>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low/40 p-3 rounded-lg">
+<div class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex-grow">
+<p class="text-xs font-label font-bold text-on-surface">SMTP Check</p>
+<p class="text-[11px] text-on-surface-variant">Mailbox confirmed as reachable</p>
+</div>
+</div>
+<!-- Row 3: Warnings -->
+<div class="flex items-center gap-4 bg-surface-container-low/40 p-3 rounded-lg">
+<div class="w-8 h-8 rounded-full bg-amber-50 flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined text-[20px]" data-icon="warning">warning</span>
+</div>
+<div class="flex-grow">
+<p class="text-xs font-label font-bold text-on-surface">Catch-all</p>
+<p class="text-[11px] text-on-surface-variant">Domain may accept all messages</p>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low/40 p-3 rounded-lg">
+<div class="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+</div>
+<div class="flex-grow">
+<p class="text-xs font-label font-bold text-on-surface">Disposable</p>
+<p class="text-[11px] text-on-surface-variant">Not a temporary email provider</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Context Card -->
+<div class="bg-tertiary/5 rounded-xl p-5 flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary mt-0.5" data-icon="info">info</span>
+<p class="text-xs leading-relaxed text-on-tertiary-container font-body">
+                    Verification performed against 256 blacklists and global mail servers. Data refreshed as of <span class="font-bold">just now</span>.
+                </p>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl rounded-t-2xl shadow-[0_-4px_12px_rgba(0,0,0,0.05)] flex justify-around items-center h-20 px-4 pb-safe w-full">
+<!-- Validate (Active) -->
+<a class="flex flex-col items-center justify-center gap-1 bg-blue-50 text-blue-700 rounded-xl px-4 py-2 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-sans text-[11px] font-medium tracking-wide uppercase">Validate</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center gap-1 text-slate-500 px-4 py-2 hover:text-blue-600 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-sans text-[11px] font-medium tracking-wide uppercase">History</span>
+</a>
+<!-- Settings -->
+<a class="flex flex-col items-center justify-center gap-1 text-slate-500 px-4 py-2 hover:text-blue-600 active:translate-y-0.5 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-sans text-[11px] font-medium tracking-wide uppercase">Settings</span>
+</a>
+</nav>
+</body></html>

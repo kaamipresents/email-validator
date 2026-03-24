@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verification Archives | Alexandria Validator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container": "#efedee",
+              "primary-fixed-dim": "#b1c5ff",
+              "primary-container": "#3366cc",
+              "on-tertiary": "#ffffff",
+              "background": "#faf9fa",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#524600",
+              "on-surface": "#1b1c1d",
+              "on-secondary-fixed-variant": "#42474b",
+              "outline": "#737784",
+              "on-surface-variant": "#434653",
+              "outline-variant": "#c3c6d5",
+              "tertiary-fixed-dim": "#dcc661",
+              "surface-tint": "#2259bf",
+              "on-primary-fixed": "#001946",
+              "inverse-primary": "#b1c5ff",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#e3e2e3",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "inverse-on-surface": "#f2f0f1",
+              "surface-dim": "#dbdadb",
+              "primary-fixed": "#d9e2ff",
+              "on-secondary": "#ffffff",
+              "on-background": "#1b1c1d",
+              "tertiary": "#6d5e00",
+              "secondary": "#5a5f63",
+              "surface-bright": "#faf9fa",
+              "on-secondary-fixed": "#171c20",
+              "surface-container-low": "#f5f3f4",
+              "secondary-container": "#dfe3e8",
+              "tertiary-container": "#bfab49",
+              "secondary-fixed-dim": "#c2c7cc",
+              "on-primary-fixed-variant": "#00419d",
+              "secondary-fixed": "#dfe3e8",
+              "on-primary": "#ffffff",
+              "on-secondary-container": "#606569",
+              "inverse-surface": "#303031",
+              "primary": "#094cb2",
+              "on-tertiary-container": "#4a3f00",
+              "tertiary-fixed": "#f9e37a",
+              "error": "#ba1a1a",
+              "surface": "#faf9fa",
+              "surface-variant": "#e3e2e3",
+              "surface-container-high": "#e9e8e9",
+              "on-primary-container": "#e7ebff",
+              "on-tertiary-fixed": "#211b00"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Inter"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Noto Serif', serif; }
+        .label-text { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- Top Navigation Shell -->
+<nav class="bg-white/80 backdrop-blur-xl docked full-width top-0 z-50 shadow-sm sticky">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold font-serif text-[#094cb2]">Alexandria Validator</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-slate-600 font-sans hover:text-[#094cb2] transition-colors duration-200 active:scale-95 duration-150" href="#">Dashboard</a>
+<a class="text-[#094cb2] border-b-2 border-[#094cb2] pb-1 font-serif text-lg leading-relaxed active:scale-95 duration-150" href="#">History</a>
+<a class="text-slate-600 font-sans hover:text-[#094cb2] transition-colors duration-200 active:scale-95 duration-150" href="#">API Docs</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-600 hover:text-[#094cb2] transition-colors p-2">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-slate-600 hover:text-[#094cb2] transition-colors p-2">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close-up professional portrait of a man with clean studio lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDB7Jn5ShsIADJH4lSZl4Kf-Ro6pF9WI2bWGA9AlLt1wr08o4JIhYPG4r5yNG-aGqaPUA2Lldeq42wN0rStmJuG-BZsniw7_Wdj_a9m19-Q0iXbBTMCWowX_6QilwNHwNdiWkN0Dk6IyujsFoX4ahAgfg8B6tO7qXl4WVo8x3a1iGWqBI5HD-Mucyaow0i-fpQ0VrPrjqg5rRIoABLsMyjhe3R957494llqRNtO6rY1yUf5jwAZ8yUFAi9aQp7O7_r1eJNJ4nZ"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 py-12">
+<!-- Header Section -->
+<header class="mb-12">
+<h1 class="text-5xl font-bold text-on-surface leading-tight mb-4 tracking-tight">Verification Archives</h1>
+<p class="text-on-surface-variant font-body text-lg max-w-2xl">A comprehensive historical ledger of email intelligence operations and validation telemetry.</p>
+</header>
+<!-- Filter Bar -->
+<section class="mb-8 flex flex-wrap items-center justify-between gap-6 bg-surface-container-low p-6 rounded-xl">
+<div class="flex flex-wrap items-center gap-4">
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border-none px-6 py-3 pr-10 rounded-lg text-sm font-medium label-text focus:ring-2 focus:ring-primary">
+<option>All Statuses</option>
+<option>Valid</option>
+<option>Invalid</option>
+<option>Risky</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border-none px-6 py-3 pr-10 rounded-lg text-sm font-medium label-text focus:ring-2 focus:ring-primary">
+<option>Past 30 Days</option>
+<option>Last Quarter</option>
+<option>Custom Range</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline">calendar_today</span>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 text-primary font-medium hover:underline label-text">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                    Advanced Filters
+                </button>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-container-highest text-on-surface-variant px-5 py-3 rounded-lg flex items-center gap-2 hover:bg-surface-dim transition-colors label-text text-sm font-semibold">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+                    Export CSV
+                </button>
+<div class="h-10 w-px bg-outline-variant/30"></div>
+<p class="text-on-surface-variant label-text text-sm font-medium">1,284 records found</p>
+</div>
+</section>
+<!-- Archives Table (Editorial Style) -->
+<section class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-5 label-text text-xs font-bold uppercase tracking-widest text-outline">Email Entity</th>
+<th class="px-6 py-5 label-text text-xs font-bold uppercase tracking-widest text-outline text-center">Disposition</th>
+<th class="px-6 py-5 label-text text-xs font-bold uppercase tracking-widest text-outline">Syntax</th>
+<th class="px-6 py-5 label-text text-xs font-bold uppercase tracking-widest text-outline">Domain</th>
+<th class="px-6 py-5 label-text text-xs font-bold uppercase tracking-widest text-outline">MX Record</th>
+<th class="px-6 py-5 label-text text-xs font-bold uppercase tracking-widest text-outline text-right">Timestamp</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1: Valid -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150 group">
+<td class="px-6 py-6">
+<span class="font-body font-semibold text-on-surface">julian.vance@archival.edu</span>
+</td>
+<td class="px-6 py-6 text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold label-text">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Valid
+                                </span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-6 text-right">
+<span class="text-on-surface-variant label-text text-sm">Oct 24, 2023 · 14:22</span>
+</td>
+</tr>
+<!-- Row 2: Risky -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150 group">
+<td class="px-6 py-6">
+<span class="font-body font-semibold text-on-surface">temp_user_99@protonmail.ch</span>
+</td>
+<td class="px-6 py-6 text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold label-text">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                    Risky
+                                </span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-amber-500" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</td>
+<td class="px-6 py-6 text-right">
+<span class="text-on-surface-variant label-text text-sm">Oct 24, 2023 · 12:05</span>
+</td>
+</tr>
+<!-- Row 3: Invalid -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150 group">
+<td class="px-6 py-6">
+<span class="font-body font-semibold text-on-surface">marketing@non-existent-domain.co</span>
+</td>
+<td class="px-6 py-6 text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container text-xs font-bold label-text">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                                    Invalid
+                                </span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-error" data-icon="cancel" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-error" data-icon="cancel" style="font-variation-settings: 'FILL' 1;">cancel</span>
+</td>
+<td class="px-6 py-6 text-right">
+<span class="text-on-surface-variant label-text text-sm">Oct 23, 2023 · 09:44</span>
+</td>
+</tr>
+<!-- Row 4: Valid -->
+<tr class="hover:bg-surface-container-low transition-colors duration-150 group">
+<td class="px-6 py-6">
+<span class="font-body font-semibold text-on-surface">elara.stark@nexus-prime.com</span>
+</td>
+<td class="px-6 py-6 text-center">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold label-text">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Valid
+                                </span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-6">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-6 text-right">
+<span class="text-on-surface-variant label-text text-sm">Oct 23, 2023 · 08:12</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<footer class="px-6 py-6 flex items-center justify-between border-t border-surface-container">
+<p class="text-sm text-on-surface-variant label-text font-medium">Showing <span class="text-on-surface font-bold">1-50</span> of 1,284</p>
+<div class="flex items-center gap-1">
+<button class="w-10 h-10 rounded flex items-center justify-center text-outline-variant hover:bg-surface-container transition-colors" disabled="">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded bg-primary-container text-white font-bold text-sm label-text">1</button>
+<button class="w-10 h-10 rounded hover:bg-surface-container text-on-surface-variant font-medium text-sm label-text transition-colors">2</button>
+<button class="w-10 h-10 rounded hover:bg-surface-container text-on-surface-variant font-medium text-sm label-text transition-colors">3</button>
+<span class="px-2 text-outline-variant">...</span>
+<button class="w-10 h-10 rounded hover:bg-surface-container text-on-surface-variant font-medium text-sm label-text transition-colors">26</button>
+<button class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</footer>
+</section>
+<!-- Informational Footer -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container-low p-8 rounded-2xl">
+<span class="material-symbols-outlined text-tertiary mb-4" data-icon="history_edu">history_edu</span>
+<h3 class="text-xl font-bold mb-2">Immutable Logs</h3>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed">Every verification event is timestamped and cryptographically hashed for audit compliance.</p>
+</div>
+<div class="bg-surface-container-low p-8 rounded-2xl">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="analytics">analytics</span>
+<h3 class="text-xl font-bold mb-2">Trend Analysis</h3>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed">Aggregated data suggests a 4.2% increase in domain reputation across your last 1,000 checks.</p>
+</div>
+<div class="bg-surface-container-low p-8 rounded-2xl">
+<span class="material-symbols-outlined text-on-surface-variant mb-4" data-icon="security">security</span>
+<h3 class="text-xl font-bold mb-2">Secure Storage</h3>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed">Archived data is encrypted at rest using AES-256 standards with rotating master keys.</p>
+</div>
+</div>
+</main>
+<!-- Side Navigation Suppression Check: This is a top-level history page, but using TopNavBar as the primary navigation shell for high-end editorial feel -->
+</body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bulk Email Check | Alexandria Validator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Serif:wght@400;700&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container": "#efedee",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "primary-container": "#3366cc",
+                        "on-tertiary": "#ffffff",
+                        "background": "#faf9fa",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#524600",
+                        "on-surface": "#1b1c1d",
+                        "on-secondary-fixed-variant": "#42474b",
+                        "outline": "#737784",
+                        "on-surface-variant": "#434653",
+                        "outline-variant": "#c3c6d5",
+                        "tertiary-fixed-dim": "#dcc661",
+                        "surface-tint": "#2259bf",
+                        "on-primary-fixed": "#001946",
+                        "inverse-primary": "#b1c5ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e3e2e3",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f2f0f1",
+                        "surface-dim": "#dbdadb",
+                        "primary-fixed": "#d9e2ff",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#1b1c1d",
+                        "tertiary": "#6d5e00",
+                        "secondary": "#5a5f63",
+                        "surface-bright": "#faf9fa",
+                        "on-secondary-fixed": "#171c20",
+                        "surface-container-low": "#f5f3f4",
+                        "secondary-container": "#dfe3e8",
+                        "tertiary-container": "#bfab49",
+                        "secondary-fixed-dim": "#c2c7cc",
+                        "on-primary-fixed-variant": "#00419d",
+                        "secondary-fixed": "#dfe3e8",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#606569",
+                        "inverse-surface": "#303031",
+                        "primary": "#094cb2",
+                        "on-tertiary-container": "#4a3f00",
+                        "tertiary-fixed": "#f9e37a",
+                        "error": "#ba1a1a",
+                        "surface": "#faf9fa",
+                        "surface-variant": "#e3e2e3",
+                        "surface-container-high": "#e9e8e9",
+                        "on-primary-container": "#e7ebff",
+                        "on-tertiary-fixed": "#211b00"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Noto Serif', serif; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        .font-label { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 flex flex-col py-8 border-r border-slate-200/50">
+<div class="px-6 mb-12">
+<h1 class="font-serif text-2xl text-[#094cb2]">Alexandria</h1>
+<p class="font-sans text-xs font-medium text-slate-500 tracking-wider">Email Intelligence</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center px-3 py-3 rounded-lg text-slate-500 hover:bg-slate-100 transition-all duration-200 ease-in-out font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="verified_user">verified_user</span>
+                Verify
+            </a>
+<a class="flex items-center px-3 py-3 rounded-lg text-[#094cb2] font-bold border-r-4 border-[#094cb2] bg-slate-100/50 transition-all duration-200 ease-in-out font-sans text-sm" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="list_alt">list_alt</span>
+                Bulk Check
+            </a>
+<a class="flex items-center px-3 py-3 rounded-lg text-slate-500 hover:bg-slate-100 transition-all duration-200 ease-in-out font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="block">block</span>
+                Blocklist
+            </a>
+<a class="flex items-center px-3 py-3 rounded-lg text-slate-500 hover:bg-slate-100 transition-all duration-200 ease-in-out font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 bg-gradient-to-r from-primary to-primary-container text-white rounded-xl font-label text-sm font-semibold shadow-md active:scale-95 transition-transform">
+                Upgrade to Pro
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- Top Bar -->
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-xl flex justify-between items-center px-10 py-4 border-b border-slate-100/50">
+<div class="flex items-center space-x-8">
+<span class="font-serif text-lg text-slate-400">/ Bulk Intelligence</span>
+<nav class="hidden md:flex space-x-6">
+<a class="text-slate-600 font-sans text-sm hover:text-[#094cb2] transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 font-sans text-sm hover:text-[#094cb2] transition-colors" href="#">History</a>
+<a class="text-slate-600 font-sans text-sm hover:text-[#094cb2] transition-colors" href="#">API Docs</a>
+</nav>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden">
+<img alt="User profile" class="h-full w-full object-cover" data-alt="professional male portrait with soft studio lighting and neutral background for profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX6tSW-nKWa0rK_odr9aMtP7FpofFmJp14R4U3m17BPBT_WMdeuyxCPUXQNwWE3MvnaOJskGofwa9oW9fPmYm6V9SGNnO4rC5Xu17cdJhpboX7yv_ywkximD8AY63OAfI9aPh0vUBELcLvfKISDitqORviXOTCEfCTnkTxeuMIAJxhILAWmSHkhfhGLTifWCUn4EPx6QhOXz9Benr0qKpmDeji1hkHxx2-Wuj2V2-U3Ep0auMWQdlzsOkw9wfpnLAq1PXTaUxX"/>
+</div>
+</div>
+</header>
+<div class="max-w-6xl mx-auto px-10 py-12">
+<!-- Hero Header -->
+<div class="mb-12">
+<h2 class="font-serif text-5xl text-on-surface tracking-tight mb-4">Validate At Scale</h2>
+<p class="font-body text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                    Upload your archival databases for deep verification. Our algorithmic engine cleanses records, 
+                    ensuring maximum deliverability and reputation integrity.
+                </p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Upload Zone -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-full p-1 border-slate-100 transition-all">
+<div class="border-2 border-dashed border-outline-variant/30 rounded-full h-[420px] flex flex-col items-center justify-center bg-white group hover:bg-slate-50 transition-colors cursor-pointer p-12 text-center">
+<div class="mb-6 h-20 w-20 rounded-full bg-primary-fixed flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h3 class="font-serif text-3xl mb-3">Upload Your Database</h3>
+<p class="font-body text-on-surface-variant max-w-xs mb-8">
+                            Drag and drop your CSV or TXT files here. Optimized for lists up to 500k records.
+                        </p>
+<div class="flex items-center space-x-4">
+<button class="px-8 py-3 bg-primary text-white rounded-full font-label text-sm font-medium active:scale-95 transition-transform">
+                                Browse Files
+                            </button>
+<span class="text-slate-400 font-label text-xs">Supported: .csv, .txt, .xlsx</span>
+</div>
+</div>
+</div>
+<!-- Stats/Curator Card -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<div class="bg-tertiary-fixed/30 rounded-full p-10 h-full flex flex-col">
+<span class="font-label text-xs font-semibold text-tertiary tracking-widest uppercase mb-4">Curator's Note</span>
+<p class="font-serif text-xl italic text-on-tertiary-fixed leading-relaxed">
+                            "Clean data is the foundation of high-authority communication. Our engine employs over 40 syntax and MX record checks."
+                        </p>
+<div class="mt-auto pt-8 border-t border-tertiary-container/30">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-label text-tertiary-fixed-variant">Usage Balance</span>
+<span class="text-xs font-label font-bold text-tertiary-fixed-variant">12,402 / 50,000</span>
+</div>
+<div class="w-full bg-tertiary-container/20 h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[24%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sample Table Area -->
+<div class="col-span-12 bg-white rounded-full p-10 shadow-sm">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h4 class="font-serif text-2xl mb-2">Ready to Process</h4>
+<p class="font-body text-sm text-on-surface-variant">A preview of your current queue based on the latest import.</p>
+</div>
+<button class="group flex items-center text-primary font-label text-sm font-semibold">
+                            Start Bulk Validation
+                            <span class="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="text-left border-b border-slate-100">
+<th class="pb-4 font-label text-xs font-bold text-slate-400 tracking-widest uppercase">Email Address</th>
+<th class="pb-4 font-label text-xs font-bold text-slate-400 tracking-widest uppercase">Import Date</th>
+<th class="pb-4 font-label text-xs font-bold text-slate-400 tracking-widest uppercase">Status</th>
+<th class="pb-4 font-label text-xs font-bold text-slate-400 tracking-widest uppercase text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="group hover:bg-slate-50 transition-colors">
+<td class="py-5">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mr-3">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+</div>
+<span class="font-body text-sm text-on-surface font-medium">arthur.clarke@lexington.com</span>
+</div>
+</td>
+<td class="py-5 font-body text-sm text-on-surface-variant">Oct 24, 2023</td>
+<td class="py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[10px] font-bold tracking-tight uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-2"></span>
+                                            Queued
+                                        </span>
+</td>
+<td class="py-5 text-right">
+<button class="text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 transition-colors">
+<td class="py-5">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mr-3">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+</div>
+<span class="font-body text-sm text-on-surface font-medium">beatrice.vance@archive.org</span>
+</div>
+</td>
+<td class="py-5 font-body text-sm text-on-surface-variant">Oct 24, 2023</td>
+<td class="py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[10px] font-bold tracking-tight uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-2"></span>
+                                            Queued
+                                        </span>
+</td>
+<td class="py-5 text-right">
+<button class="text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-slate-50 transition-colors">
+<td class="py-5">
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mr-3">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+</div>
+<span class="font-body text-sm text-on-surface font-medium">charlie.root@dev-null.net</span>
+</div>
+</td>
+<td class="py-5 font-body text-sm text-on-surface-variant">Oct 23, 2023</td>
+<td class="py-5">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-[10px] font-bold tracking-tight uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary mr-2"></span>
+                                            Queued
+                                        </span>
+</td>
+<td class="py-5 text-right">
+<button class="text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Information Grid -->
+<div class="col-span-12 grid grid-cols-1 md:grid-cols-3 gap-8 mt-4">
+<div class="bg-surface-container-low p-8 rounded-full">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="security">security</span>
+<h5 class="font-serif text-lg mb-2">GDPR Compliant</h5>
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">Files are encrypted during transit and automatically purged after 48 hours of inactivity.</p>
+</div>
+<div class="bg-surface-container-low p-8 rounded-full">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="speed">speed</span>
+<h5 class="font-serif text-lg mb-2">Asynchronous Engine</h5>
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">Process millions of emails without locking your browser. Get notified once the report is ready.</p>
+</div>
+<div class="bg-surface-container-low p-8 rounded-full">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="auto_awesome">auto_awesome</span>
+<h5 class="font-serif text-lg mb-2">Smart Deduction</h5>
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">Automatic duplicate removal and syntax correction suggestions included in every bulk run.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

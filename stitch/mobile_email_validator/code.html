@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alexandria - Email Validator</title>
+<!-- Google Fonts: Noto Serif, Inter, Public Sans -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed": "#dfe3e8",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-container": "#e7ebff",
+              "on-secondary-fixed-variant": "#42474b",
+              "outline-variant": "#c3c6d5",
+              "secondary": "#5a5f63",
+              "primary": "#094cb2",
+              "on-secondary": "#ffffff",
+              "on-error-container": "#93000a",
+              "tertiary-fixed-dim": "#dcc661",
+              "surface": "#faf9fa",
+              "on-tertiary-fixed": "#211b00",
+              "tertiary-container": "#bfab49",
+              "surface-container-high": "#e9e8e9",
+              "primary-fixed": "#d9e2ff",
+              "on-primary-fixed-variant": "#00419d",
+              "inverse-primary": "#b1c5ff",
+              "on-secondary-container": "#606569",
+              "surface-container-low": "#f5f3f4",
+              "surface-bright": "#faf9fa",
+              "on-surface": "#1b1c1d",
+              "secondary-container": "#dfe3e8",
+              "on-error": "#ffffff",
+              "outline": "#737784",
+              "secondary-fixed-dim": "#c2c7cc",
+              "on-background": "#1b1c1d",
+              "surface-variant": "#e3e2e3",
+              "on-primary-fixed": "#001946",
+              "primary-fixed-dim": "#b1c5ff",
+              "tertiary-fixed": "#f9e37a",
+              "primary-container": "#3366cc",
+              "surface-container-highest": "#e3e2e3",
+              "surface-container": "#efedee",
+              "inverse-surface": "#303031",
+              "error-container": "#ffdad6",
+              "tertiary": "#6d5e00",
+              "surface-dim": "#dbdadb",
+              "on-tertiary-fixed-variant": "#524600",
+              "error": "#ba1a1a",
+              "on-surface-variant": "#434653",
+              "on-secondary-fixed": "#171c20",
+              "inverse-on-surface": "#f2f0f1",
+              "surface-tint": "#2259bf",
+              "background": "#faf9fa",
+              "on-tertiary-container": "#4a3f00",
+              "on-primary": "#ffffff",
+              "on-tertiary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Inter"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Noto Serif', serif; }
+        .label-text { font-family: 'Public Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col pb-24">
+<!-- TopAppBar -->
+<header class="bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md sticky docked full-width top-0 z-50 shadow-sm shadow-slate-200/50 flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close up professional portrait of a man with clean studio lighting and soft neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbSTyWV9YHTfENzR9kNi2iK9wNKHidCoBCRoJukq2n31F_sKsRXyvEuAIyZjp4v2_u9yvyb9DjqAEEvXLaNyKbXdg575drZfJ1fP4JQQMk2W9GkargqNA0pfz7K_GR5nFegeCdYWcLT5DicEZUJYv1i9gvJp7YO_8sLwzCs2jRvjZLxpMhf6pABsyKFWeDc5DInTtkPWp1_XBnrWh9RZe4PPeVyR5nXsTyIayjTT8Ei1MmPPOI-h69u8zIiuLRN6Z0K73AC4c7"/>
+</div>
+<span class="font-serif text-xl font-black text-slate-900 dark:text-slate-50">Alexandria</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:bg-slate-100/50 transition-colors p-2 rounded-full active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</header>
+<main class="flex-grow px-6 pt-8 pb-12 max-w-lg mx-auto w-full">
+<!-- Hero Section -->
+<section class="mb-10 text-center">
+<h1 class="text-3xl font-bold tracking-tight text-on-surface mb-2">Curate Your Reach</h1>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed">Precision validation for high-performance communication.</p>
+</section>
+<!-- Input Section -->
+<section class="mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm space-y-4">
+<div class="space-y-1">
+<label class="label-text text-[10px] uppercase tracking-widest font-bold text-outline">Email Destination</label>
+<div class="relative">
+<input class="w-full bg-surface border-none focus:ring-2 focus:ring-primary rounded-lg py-4 px-4 font-body text-on-surface placeholder:text-outline-variant" placeholder="curator@alexandria.com" type="email"/>
+</div>
+</div>
+<!-- Validate Button with Gradient -->
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label font-bold py-4 rounded-lg shadow-md active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">verified</span>
+                    Validate
+                </button>
+</div>
+</section>
+<!-- Results Dashboard (Initial Hidden State / Simulated Response) -->
+<section class="space-y-6">
+<!-- Status Card -->
+<div class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-8 border-l-4 border-tertiary">
+<div class="flex items-start justify-between">
+<div>
+<span class="label-text text-[11px] font-bold text-tertiary uppercase tracking-tighter mb-1 block">Analysis Result</span>
+<h2 class="text-2xl font-bold text-on-surface">Valid Address</h2>
+<p class="text-sm text-on-surface-variant mt-1">This email is verified for archival delivery.</p>
+</div>
+<div class="w-12 h-12 bg-tertiary-container/20 rounded-full flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+</div>
+<!-- Granular Breakdown Checklist -->
+<div class="space-y-3">
+<h3 class="label-text text-[11px] uppercase tracking-[0.2em] font-bold text-outline ml-1">Validation Metadata</h3>
+<!-- Checklist Grid -->
+<div class="grid grid-cols-1 gap-2">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body text-sm font-medium">Syntax Check</span>
+</div>
+<span class="label-text text-[10px] text-tertiary font-bold uppercase">Passed</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body text-sm font-medium">Domain Check</span>
+</div>
+<span class="label-text text-[10px] text-tertiary font-bold uppercase">Passed</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body text-sm font-medium">MX Lookup</span>
+</div>
+<span class="label-text text-[10px] text-tertiary font-bold uppercase">Passed</span>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body text-sm font-medium">SMTP Connection</span>
+</div>
+<span class="label-text text-[10px] text-tertiary font-bold uppercase">Passed</span>
+</div>
+<!-- Item 5 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg opacity-60">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline text-xl">info</span>
+<span class="font-body text-sm font-medium">Catch-all Detection</span>
+</div>
+<span class="label-text text-[10px] text-outline font-bold uppercase">Neutral</span>
+</div>
+<!-- Item 6 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body text-sm font-medium">Disposable Email</span>
+</div>
+<span class="label-text text-[10px] text-tertiary font-bold uppercase">Secure</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Aesthetic Card -->
+<section class="mt-12 rounded-2xl overflow-hidden relative h-48 flex items-end p-6 bg-primary-container">
+<img alt="Library aesthetic" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-40" data-alt="Interior of a classic grand library with tall bookshelves, warm lighting, and a serene scholarly atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCBB-3pbfV3FpgAQDoSw_OlaF_lzzH9JuTpG_E1bEnG57EILObVNisoVTL_0ptjEUPP6wAzDmqoOqP1cAqS9d64aBIblIZQKG3TAacu3dg3Kd0Sb_dy41dZ2ViWBYS2JyKYLsRLI1Yqw4rZyN6zMjfXbe59CJF795FLbOFx2TNVyVSpY7EaSkRsvMuEQ8qVOgUidp1SdKumZ8T2JRPPFdzPqNJ5NRn5y71bk7DU8Y1tNTyX3o4ILNkLyKc9mT8OvDlbcV8pEqd"/>
+<div class="relative z-10 text-on-primary">
+<p class="font-serif italic text-lg leading-snug">"Data is the new parchment; validation is the seal of authenticity."</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur-lg rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<!-- Validate (Active) -->
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-2xl px-5 py-2 active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-sans text-[11px] font-medium tracking-wide uppercase mt-1">Validate</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-500 px-5 py-2 hover:text-blue-600 dark:hover:text-blue-400 active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-sans text-[11px] font-medium tracking-wide uppercase mt-1">History</span>
+</a>
+<!-- Account -->
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-500 px-5 py-2 hover:text-blue-600 dark:hover:text-blue-400 active:scale-90 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-sans text-[11px] font-medium tracking-wide uppercase mt-1">Account</span>
+</a>
+</nav>
+<!-- Simulated Loading State (Skeleton Backdrop) -->
+<!-- This would be toggled in a real app, here we show a subtle indicator -->
+<div class="fixed top-0 left-0 w-full h-1 bg-surface-container-highest overflow-hidden z-[60]">
+<div class="h-full bg-primary w-1/3 animate-pulse"></div>
+</div>
+</body></html>

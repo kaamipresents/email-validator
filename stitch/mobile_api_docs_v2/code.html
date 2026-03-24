@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alexandria | API Documentation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,900&amp;family=Inter:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-container": "#e7ebff",
+              "on-surface-variant": "#434653",
+              "on-primary-fixed-variant": "#00419d",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#4a3f00",
+              "on-error": "#ffffff",
+              "surface-container-highest": "#e3e2e3",
+              "on-surface": "#1b1c1d",
+              "surface-container-low": "#f5f3f4",
+              "on-secondary": "#ffffff",
+              "secondary-container": "#dfe3e8",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#2259bf",
+              "on-background": "#1b1c1d",
+              "inverse-surface": "#303031",
+              "background": "#faf9fa",
+              "tertiary-fixed-dim": "#dcc661",
+              "primary-fixed": "#d9e2ff",
+              "inverse-primary": "#b1c5ff",
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed-variant": "#524600",
+              "surface-dim": "#dbdadb",
+              "on-secondary-fixed": "#171c20",
+              "tertiary": "#6d5e00",
+              "surface-bright": "#faf9fa",
+              "outline-variant": "#c3c6d5",
+              "on-secondary-fixed-variant": "#42474b",
+              "error": "#ba1a1a",
+              "tertiary-container": "#bfab49",
+              "on-error-container": "#93000a",
+              "surface-container": "#efedee",
+              "primary-fixed-dim": "#b1c5ff",
+              "on-secondary-container": "#606569",
+              "inverse-on-surface": "#f2f0f1",
+              "secondary": "#5a5f63",
+              "surface": "#faf9fa",
+              "primary": "#094cb2",
+              "tertiary-fixed": "#f9e37a",
+              "surface-variant": "#e3e2e3",
+              "on-primary": "#ffffff",
+              "outline": "#737784",
+              "on-tertiary-fixed": "#211b00",
+              "surface-container-high": "#e9e8e9",
+              "secondary-fixed-dim": "#c2c7cc",
+              "on-primary-fixed": "#001946",
+              "secondary-fixed": "#dfe3e8",
+              "primary-container": "#3366cc"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Inter"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Noto Serif', serif; }
+        .label-text { font-family: 'Public Sans', sans-serif; }
+        .glass-nav { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="menu">menu</span>
+<span class="font-serif italic font-black text-blue-800 dark:text-blue-200 text-xl tracking-tight">Alexandria</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="Account Profile" data-alt="Close-up professional portrait of a person in a minimalist setting with soft natural window light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDFgKEGWnIQ6QfABxXJzOu74tjOCkMlUId6ApfymUTkxt2tpZKzurrWTAxt9AHI3gv3ib5XAYJPYsT8ixTutHoN1URJYbB0gilazx2UIPVpImjkwOMG98HJAmCBziPPhFCWJ9-_oYZJ3f6y2O6QBdCorfQyp3RwxIxDnEJaBPh-m_PmE3KLYRywYC0GlaLNTHx54GKXZ-rW7mX1RxOyfAeyLH9JX1HAiGwRGPNNIKvxvBeaJF0hvuPASHPZwToGxXINMLnEIiY"/>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-lg mx-auto overflow-x-hidden">
+<!-- Hero Section: The Manuscript -->
+<section class="mb-12">
+<span class="label-text text-tertiary font-bold tracking-widest uppercase text-[10px] mb-4 block">Developer Repository</span>
+<h1 class="text-4xl font-black text-on-surface leading-tight mb-6">The API Manuscript</h1>
+<p class="font-headline text-lg leading-relaxed text-on-surface-variant italic border-l-2 border-primary-container pl-4 mb-8">
+                Welcome to the digital archives. Herein lies the protocol for interfacing with our linguistic intelligence and validation engines.
+            </p>
+<div class="rounded-xl overflow-hidden aspect-[16/9] bg-surface-container-low mb-8">
+<img class="w-full h-full object-cover grayscale opacity-80" data-alt="Interior of a classic grand library with tall bookshelves and warm ambient light filtering through high windows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDiyQ7txQC48S1505_mrPOjgbZ0W80nmwRllDoxyu5D2XbF4pJ3h1oQii5fs5X-xItJtBhRm-CrNRvh6hulw1rISwrv3Xn9ceM212r5llp9_X9JYrRxk2adllg0uV8uIZiB3SoKzgUMS5AoScSCK1k_JgUpuhIsNsUunpBI0dSGEbCn0LTZYpX1squUULD96gN20EmRbA03moN59wb37_zusiWJlY21ZWBNXtPrfyKfyCilf09hLHtjNGqYKZkRP_bZS0nCVfk"/>
+</div>
+</section>
+<!-- Authentication Section -->
+<section class="mb-12 space-y-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="key">key</span>
+<h2 class="text-2xl font-bold">Authentication</h2>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6">
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">
+                    Access to the Alexandria vaults requires a <span class="text-primary font-semibold">Bearer Token</span>. Secure your manuscript key in your dashboard and include it in all HTTP requests.
+                </p>
+<div class="space-y-2">
+<span class="label-text text-[10px] uppercase font-bold text-outline">Authorization Header</span>
+<div class="bg-on-surface text-surface-bright p-4 rounded-lg font-mono text-xs overflow-x-auto border-l-4 border-tertiary">
+<span class="text-tertiary-fixed">Authorization:</span> Bearer <span class="text-primary-fixed-dim">ALX_V1_7xR9...</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Validate Email Endpoint -->
+<section class="mb-12">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="verified_user">verified_user</span>
+<h2 class="text-2xl font-bold">Validate Email</h2>
+</div>
+<div class="mb-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/10 border border-primary-container/20">
+<span class="label-text text-[11px] font-bold text-primary">GET</span>
+<code class="text-sm font-semibold text-on-surface">/v1/validate</code>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant mb-6">
+                Inspect the legitimacy and health of a single email coordinate through our historical archives.
+            </p>
+<div class="space-y-4 mb-8">
+<h3 class="label-text text-[10px] uppercase font-black text-outline tracking-wider">Parameters</h3>
+<div class="bg-surface-container rounded-xl divide-y divide-outline-variant/10">
+<div class="p-4 flex justify-between items-start">
+<div>
+<code class="text-primary font-bold text-sm">email</code>
+<p class="text-xs text-on-surface-variant mt-1 italic">String / Required</p>
+</div>
+<p class="text-xs text-right text-on-surface max-w-[150px]">The address to be curated.</p>
+</div>
+<div class="p-4 flex justify-between items-start">
+<div>
+<code class="text-primary font-bold text-sm">depth</code>
+<p class="text-xs text-on-surface-variant mt-1 italic">Integer / Optional</p>
+</div>
+<p class="text-xs text-right text-on-surface max-w-[150px]">Analysis rigor (1-5).</p>
+</div>
+</div>
+</div>
+<!-- Code Snippet -->
+<div class="bg-[#1e1e1e] rounded-2xl overflow-hidden shadow-xl">
+<div class="flex items-center justify-between px-4 py-3 bg-white/5 border-b border-white/10">
+<span class="label-text text-[10px] text-white/50 uppercase font-bold tracking-widest">cURL Command</span>
+<span class="material-symbols-outlined text-white/40 text-sm" data-icon="content_copy">content_copy</span>
+</div>
+<div class="p-5 overflow-x-auto">
+<pre class="text-[13px] leading-relaxed text-[#9cdcfe] font-mono"><span class="text-[#569cd6]">curl</span> -X GET <span class="text-[#ce9178]">"https://api.alx.ai/v1/validate"</span> \
+  -H <span class="text-[#ce9178]">"Authorization: Bearer KEY"</span> \
+  -d <span class="text-[#ce9178]">"email=archivist@alexandria.doc"</span></pre>
+</div>
+</div>
+</section>
+<!-- Intelligence Signals -->
+<section class="mb-12">
+<h2 class="text-2xl font-bold mb-6">Intelligence Signals</h2>
+<div class="grid grid-cols-1 gap-4">
+<!-- Signal 1 -->
+<div class="bg-surface-container-low p-5 rounded-2xl flex gap-4 items-start">
+<div class="h-10 w-10 shrink-0 bg-tertiary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="analytics">analytics</span>
+</div>
+<div>
+<h4 class="font-bold text-sm mb-1">Deliverability Score</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">A mathematical probability of successful transmission based on MX records and historical uptime.</p>
+</div>
+</div>
+<!-- Signal 2 -->
+<div class="bg-surface-container-low p-5 rounded-2xl flex gap-4 items-start">
+<div class="h-10 w-10 shrink-0 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+</div>
+<div>
+<h4 class="font-bold text-sm mb-1">Archival Age</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">The temporal longevity of the domain. Ancient domains carry higher trust indices in our manuscript.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Response Schema -->
+<section class="mb-20">
+<h3 class="label-text text-[10px] uppercase font-black text-outline tracking-wider mb-4">Response Schema</h3>
+<div class="bg-[#1e1e1e] rounded-2xl overflow-hidden shadow-xl">
+<div class="p-5 overflow-x-auto">
+<pre class="text-[13px] leading-relaxed font-mono"><span class="text-[#d4d4d4]">{</span>
+  <span class="text-[#9cdcfe]">"status"</span><span class="text-[#d4d4d4]">:</span> <span class="text-[#ce9178]">"valid"</span><span class="text-[#d4d4d4]">,</span>
+  <span class="text-[#9cdcfe]">"signals"</span><span class="text-[#d4d4d4]">: {</span>
+    <span class="text-[#9cdcfe]">"score"</span><span class="text-[#d4d4d4]">:</span> <span class="text-[#b5cea8]">0.98</span><span class="text-[#d4d4d4]">,</span>
+    <span class="text-[#9cdcfe]">"disposable"</span><span class="text-[#d4d4d4]">:</span> <span class="text-[#569cd6]">false</span>
+  <span class="text-[#d4d4d4]">}</span>
+<span class="text-[#d4d4d4]">}</span></pre>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full h-20 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-xl flex justify-around items-center px-4 pb-safe rounded-t-2xl z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-transform active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-sans text-[10px] font-medium tracking-wide uppercase mt-1">Docs</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-xl px-3 py-1 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span class="font-sans text-[10px] font-medium tracking-wide uppercase mt-1">Validate</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-sans text-[10px] font-medium tracking-wide uppercase mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-sans text-[10px] font-medium tracking-wide uppercase mt-1">Status</span>
+</a>
+</nav>
+</body></html>
